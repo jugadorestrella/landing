@@ -154,6 +154,32 @@
       font-weight: 600;
       letter-spacing: 0.06em;
     }
+    /* Barra de temporada navideña */
+    .announcement-bar.ann-xmas {
+      background-color:#0b6b3a;
+      background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22120%22%20height%3D%2240%22%20viewBox%3D%220%200%20120%2040%22%3E%3Cg%20fill%3D%22%23fff%22%20opacity%3D%22.18%22%3E%3Ccircle%20cx%3D%228%22%20cy%3D%228%22%20r%3D%221.4%22/%3E%3Ccircle%20cx%3D%2237%22%20cy%3D%2227%22%20r%3D%221%22/%3E%3Ccircle%20cx%3D%2261%22%20cy%3D%2212%22%20r%3D%221.6%22/%3E%3Ccircle%20cx%3D%2288%22%20cy%3D%2231%22%20r%3D%221.2%22/%3E%3Ccircle%20cx%3D%22109%22%20cy%3D%229%22%20r%3D%221%22/%3E%3Ccircle%20cx%3D%2222%22%20cy%3D%2235%22%20r%3D%221.1%22/%3E%3Ccircle%20cx%3D%2274%22%20cy%3D%224%22%20r%3D%221%22/%3E%3C/g%3E%3C/svg%3E"), linear-gradient(90deg,#08522c 0%,#0f7d45 50%,#08522c 100%);
+      border-bottom:3px solid #c8102e;
+      box-shadow:inset 0 -3px 0 #e8c15a;
+      position:relative;
+      padding:10px 84px 12px;
+    }
+    .announcement-bar.ann-xmas::before,
+    .announcement-bar.ann-xmas::after {
+      content:"";position:absolute;top:0;width:64px;height:44px;pointer-events:none;
+      background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%2244%22%20viewBox%3D%220%200%2064%2044%22%3E%20%3Cpath%20d%3D%22M0%202%20Q32%2014%2064%202%22%20stroke%3D%22%23e8c15a%22%20stroke-width%3D%221.5%22%20fill%3D%22none%22/%3E%20%3Cline%20x1%3D%2212%22%20y1%3D%226%22%20x2%3D%2212%22%20y2%3D%2218%22%20stroke%3D%22%23e8c15a%22%20stroke-width%3D%221%22/%3E%3Crect%20x%3D%229%22%20y%3D%2217%22%20width%3D%226%22%20height%3D%224%22%20rx%3D%221%22%20fill%3D%22%23e8c15a%22/%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2228%22%20r%3D%228%22%20fill%3D%22%23d62032%22/%3E%3Ccircle%20cx%3D%229%22%20cy%3D%2225%22%20r%3D%222.2%22%20fill%3D%22%23fff%22%20opacity%3D%22.55%22/%3E%20%3Cline%20x1%3D%2232%22%20y1%3D%228%22%20x2%3D%2232%22%20y2%3D%2224%22%20stroke%3D%22%23e8c15a%22%20stroke-width%3D%221%22/%3E%3Crect%20x%3D%2229.5%22%20y%3D%2223%22%20width%3D%225%22%20height%3D%223.5%22%20rx%3D%221%22%20fill%3D%22%23e8c15a%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232.5%22%20r%3D%226.5%22%20fill%3D%22%23f2c230%22/%3E%3Ccircle%20cx%3D%2229.6%22%20cy%3D%2230%22%20r%3D%221.8%22%20fill%3D%22%23fff%22%20opacity%3D%22.6%22/%3E%20%3Cline%20x1%3D%2252%22%20y1%3D%226%22%20x2%3D%2252%22%20y2%3D%2214%22%20stroke%3D%22%23e8c15a%22%20stroke-width%3D%221%22/%3E%3Crect%20x%3D%2249%22%20y%3D%2213%22%20width%3D%226%22%20height%3D%224%22%20rx%3D%221%22%20fill%3D%22%23e8c15a%22/%3E%3Ccircle%20cx%3D%2252%22%20cy%3D%2224%22%20r%3D%228%22%20fill%3D%22%23d62032%22/%3E%3Ccircle%20cx%3D%2249%22%20cy%3D%2221%22%20r%3D%222.2%22%20fill%3D%22%23fff%22%20opacity%3D%22.55%22/%3E%20%3C/svg%3E") no-repeat;
+    }
+    .announcement-bar.ann-xmas::before { left:10px; }
+    .announcement-bar.ann-xmas::after { right:10px; transform:scaleX(-1); }
+    .announcement-bar.ann-xmas span { color:#ffd34d; }
+    .ann-flor { display:inline-block; width:20px; height:20px; vertical-align:-4px; margin:0 6px; }
+    @media (max-width:600px) {
+      .announcement-bar.ann-xmas { padding:10px 44px 12px; }
+      .announcement-bar.ann-xmas::before,
+      .announcement-bar.ann-xmas::after { width:38px; height:30px; background-size:64px 44px; }
+      .announcement-bar.ann-xmas::before { left:2px; }
+      .announcement-bar.ann-xmas::after { right:2px; }
+      .ann-flor { width:16px; height:16px; margin:0 3px; }
+    }
     .announcement-bar span {
       color: var(--gold);
       font-weight: 700;
@@ -1741,8 +1767,10 @@ opacity: 1;
       for(var i=0;i<fases.length;i++){
         if(hoy<=fases[i].hasta){
           var s=document.getElementById('annSeason');
-          s.innerHTML=fases[i].txt+' &nbsp;|&nbsp; '+wa;
+          var flor='<svg class="ann-flor" viewBox="0 0 40 40" aria-hidden="true"><g transform="translate(20 20)"><g fill="#1f8f4e"><path d="M0 0 L-4 -17 L0 -20 L4 -17Z" transform="rotate(36)"/><path d="M0 0 L-4 -17 L0 -20 L4 -17Z" transform="rotate(108)"/><path d="M0 0 L-4 -17 L0 -20 L4 -17Z" transform="rotate(180)"/><path d="M0 0 L-4 -17 L0 -20 L4 -17Z" transform="rotate(252)"/><path d="M0 0 L-4 -17 L0 -20 L4 -17Z" transform="rotate(324)"/></g><g fill="#e3192e" stroke="#9e0d1e" stroke-width=".6"><path d="M0 0 L-4.5 -12 L0 -18 L4.5 -12Z"/><path d="M0 0 L-4.5 -12 L0 -18 L4.5 -12Z" transform="rotate(72)"/><path d="M0 0 L-4.5 -12 L0 -18 L4.5 -12Z" transform="rotate(144)"/><path d="M0 0 L-4.5 -12 L0 -18 L4.5 -12Z" transform="rotate(216)"/><path d="M0 0 L-4.5 -12 L0 -18 L4.5 -12Z" transform="rotate(288)"/></g><circle r="3" fill="#f5c518"/><circle r="1" cx="-1.5" cy="-1" fill="#fff6c0"/></g></svg>';
+          s.innerHTML=flor+fases[i].txt+' &nbsp;|&nbsp; '+wa+flor;
           s.style.display='inline';
+          s.parentNode.classList.add('ann-xmas');
           document.getElementById('annDefault').style.display='none';
           break;
         }
