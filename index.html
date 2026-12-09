@@ -1723,8 +1723,34 @@ opacity: 1;
 
   <!-- ANNOUNCEMENT BAR -->
   <div class="announcement-bar">
-    ⭐ Tarjetas coleccionables personalizadas para ti y tu equipo &nbsp;|&nbsp; Cotiza tu equipo por WhatsApp: <a href="https://wa.me/525571999695?text=Hola%2C%20quiero%20cotizar%20tarjetas%20para%20mi%20equipo" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;"><span style="text-decoration:underline;text-underline-offset:3px;">55 7199 9695</span></a>
+    <span id="annSeason" style="display:none;color:inherit;font-weight:inherit;"></span><span id="annDefault" style="color:inherit;font-weight:inherit;">⭐ Tarjetas coleccionables personalizadas para ti y tu equipo &nbsp;|&nbsp; Cotiza tu equipo por WhatsApp: <a href="https://wa.me/525571999695?text=Hola%2C%20quiero%20cotizar%20tarjetas%20para%20mi%20equipo" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;"><span style="text-decoration:underline;text-underline-offset:3px;">55 7199 9695</span></a></span>
   </div>
+
+  <!-- Mensaje de temporada en la barra superior (cambia solo por fecha, hora de CDMX) -->
+  <script>
+  (function(){
+    try{
+      var hoy=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Mexico_City'}).format(new Date()); // AAAA-MM-DD
+      var wa='<a href="https://wa.me/525571999695?text=Hola%2C%20quiero%20pedir%20tarjetas%20para%20regalo" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">Pide por WhatsApp</a>';
+      var fases=[
+        {hasta:'2026-12-10', txt:'🎄 Para Navidad pide antes del <span>14 de dic.</span> en CDMX y zona metro, o del <span>10 de dic.</span> en el resto de México'},
+        {hasta:'2026-12-14', txt:'🎄 Navidad (CDMX y zona metro): antes del <span>14 de dic.</span> · 👑 Reyes (resto de México): antes del <span>16 de dic.</span>'},
+        {hasta:'2026-12-16', txt:'👑 Para Reyes pide antes del <span>22 de dic.</span> en CDMX y zona metro, o del <span>16 de dic.</span> en el resto de México'},
+        {hasta:'2026-12-22', txt:'👑 Que los Reyes le traigan SU tarjeta: pide antes del <span>22 de dic.</span> (CDMX y zona metro)'}
+      ];
+      for(var i=0;i<fases.length;i++){
+        if(hoy<=fases[i].hasta){
+          var s=document.getElementById('annSeason');
+          s.innerHTML=fases[i].txt+' &nbsp;|&nbsp; '+wa;
+          s.style.display='inline';
+          document.getElementById('annDefault').style.display='none';
+          break;
+        }
+      }
+    }catch(e){}
+  })();
+  </script>
+
 
   <!-- HEADER -->
   <header>
@@ -1798,8 +1824,8 @@ opacity: 1;
           <span>Cualquier deporte</span>
         </div>
         <div class="hero-stat">
-          <strong>7–10 días</strong>
-          <span>Hábiles, a domicilio</span>
+          <strong>5–7 días</strong>
+          <span>Hábiles en CDMX y zona metro</span>
         </div>
       </div>
     </div>
@@ -1838,8 +1864,9 @@ opacity: 1;
         </div>
         <div class="vp-card">
           <div class="vp-icon">📦</div>
-          <h3>En tu puerta en 7–10 días hábiles</h3>
+          <h3>En tu puerta desde 5 días hábiles</h3>
           <p>Producimos e imprimimos tus tarjetas con acabado plastificado brillante y las enviamos a todo México.&nbsp;</p>
+          <p><strong>CDMX y área metropolitana:</strong> 5 a 7 días hábiles.<br><strong>Resto de México:</strong> 10 a 12 días hábiles.</p>
           <p>Formato oficial Sport Trading Card&nbsp; 2.5" × 3.5" (63.5 × 88.9 mm)&nbsp; compatible con micas y marcos coleccionadores.</p>
         </div>
       </div>
@@ -2018,7 +2045,7 @@ opacity: 1;
           <span class="step-icon">📬</span>
           <h3>Recíbela en casa</h3>
           <p>Imprimimos tus tarjetas en formato de colección profesional y las enviamos a todo México.&nbsp;</p>
-          <p>Entrega en 7 a 10 días hábiles.</p>
+          <p>Entrega en 5 a 7 días hábiles en CDMX y área metropolitana; 10 a 12 en el resto de México.</p>
         </div>
       </div>
       <div class="how-cta">
@@ -2114,7 +2141,7 @@ opacity: 1;
           </div>
           <div class="spec-row">
             <span class="spec-check">✓</span>
-            <p>Envío a <strong>todo México</strong> en 7 a 10 días hábiles</p>
+            <p>Envío a <strong>todo México</strong>: 5 a 7 días hábiles en CDMX y área metropolitana, 10 a 12 en el resto del país</p>
           </div>
         </div>
       </div>
@@ -2208,7 +2235,7 @@ opacity: 1;
         <div class="teams-steps">
           <div class="teams-step"><span>1</span><p><strong>Escríbenos</strong> con el número de jugadores y la fecha en que las necesitas.</p></div>
           <div class="teams-step"><span>2</span><p><strong>Envía fotos y datos</strong> de cada jugador y apruebas el diseño en soft proof antes de imprimir.</p></div>
-          <div class="teams-step"><span>3</span><p><strong>Recibe todo el equipo</strong> en 7 a 10 días hábiles, listo para la premiación.</p></div>
+          <div class="teams-step"><span>3</span><p><strong>Recibe todo el equipo</strong>, listo para la premiación: 5 a 7 días hábiles en CDMX y área metropolitana, 10 a 12 en el resto de México, a partir de que apruebas el diseño.</p></div>
           <div class="teams-flyer">
             <a href="descargas/Flyer-Equipos-Jugador-Estrella.pdf" target="_blank" rel="noopener" class="teams-flyer-thumb">
               <img src="images/flyer-equipos.jpg" alt="Flyer para equipos de Jugador Estrella" width="900" height="1158" loading="lazy">
@@ -2230,7 +2257,7 @@ opacity: 1;
     <div class="container">
       <div class="final-cta-content">
         <h2>¿Listo para crear tu<br><em>tarjeta jugador estrella</em>?</h2>
-        <p>Diseña en minutos y recíbela en tu puerta en 7 a 10 días hábiles.</p>
+        <p>Diseña en minutos y recíbela en tu puerta desde 5 días hábiles.</p>
         <p>El mejor recuerdo de tus hazañas deportivas.</p>
 <a href="https://jugadorestrella.com/store/producto/tarjetas-deportivas-personalizadas/" class="btn btn-outline">Comenzar ahora</a>
       </div>
